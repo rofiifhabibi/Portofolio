@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mBrightMark" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="45%" stop-color="#3ecf8e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="mMidMark" x1="64" y1="20" x2="64" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3ecf8e"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="mShadowMark" x1="30" y1="20" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#155e43"/>
+      <stop offset="100%" stop-color="#0a2e20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Pillar -->
+  <path d="M24 20H31V108H24V20Z" fill="url(#mBrightMark)"/>
+  <path d="M31 20L38 35V108H31V20Z" fill="url(#mShadowMark)"/>
+
+  <!-- Left-to-Center Stepped Diagonal -->
+  <path d="M24 20H31L66 55V71L61 77V95L64 108L56 95V75L61 69V58L24 20Z" fill="url(#mBrightMark)"/>
+  <path d="M31 32L56 58V69L51 75V92L64 108L48 89V64L31 44V32Z" fill="url(#mShadowMark)"/>
+
+  <!-- Center-to-Right Diagonal -->
+  <path d="M64 89L97 20V35L64 108V89Z" fill="url(#mBrightMark)"/>
+  <path d="M64 108L97 35V50L69 102L64 108Z" fill="url(#mShadowMark)"/>
+
+  <!-- Right Pillar -->
+  <path d="M90 35L97 20V108H90V35Z" fill="url(#mMidMark)"/>
+  <path d="M97 20H104V108H97V20Z" fill="url(#mShadowMark)"/>
+</svg>
