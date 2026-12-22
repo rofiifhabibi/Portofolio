@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { PROJECTS } from "@/data/portfolio";
-
-const PLACEHOLDER_CARDS = Array.from({ length: 6 }, (_, i) => i);
+import { ProjectItem, PROJECTS } from "@/data/portfolio";
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
@@ -19,46 +17,65 @@ function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
 
-function UniformProjectCard({ copyKey }: { copyKey: string }) {
+interface CollageCardProps {
+  project: ProjectItem;
+  tall?: boolean;
+}
+
+function EditorialProjectCard({ project, tall = false }: CollageCardProps) {
   return (
     <Link
       href="/project"
-      className="group relative flex w-[250px] shrink-0 flex-col overflow-hidden rounded-lg border border-rule bg-surface transition-colors duration-200 hover:border-accent/55 hover:bg-[#141917] sm:w-[320px] lg:w-[380px]"
+      className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-sm border border-rule bg-surface p-5 transition-all duration-300 hover:border-accent/65 hover:bg-[#141a17] sm:p-6 ${
+        tall ? "aspect-[3/4]" : "aspect-[4/3]"
+      }`}
     >
-      {/* Uniform visual image placeholder */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule bg-[#0d110f]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 42%, rgba(62, 207, 142, 0.16), rgba(62, 207, 142, 0.03) 48%, transparent 75%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(62, 207, 142, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(62, 207, 142, 0.22) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-2 font-mono">
-          <span className="text-lg tracking-[0.2em] text-accent/70 transition-transform duration-300 group-hover:scale-110">
-            [+]
-          </span>
-          <span className="text-[10px] tracking-[0.22em] text-muted uppercase">
-            Project Preview
-          </span>
-        </div>
+      {/* Subtle emerald ambient light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(circle at 22% 18%, rgba(62, 207, 142, 0.14), rgba(62, 207, 142, 0.02) 52%, transparent 80%)",
+        }}
+      />
+      {/* Fine Swiss grid texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(62, 207, 142, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(62, 207, 142, 0.25) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+
+      <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase sm:text-[11px]">
+        <span className="text-accent">
+          {project.index} · {project.category}
+        </span>
+        <span className="text-muted tabular-nums">{project.year}</span>
       </div>
 
-      {/* Minimal uniform caption bar */}
-      <div className="flex items-center justify-between px-4 py-3 font-mono text-[11px] tracking-[0.14em] uppercase">
-        <span className="text-ink/85">Project Showcase</span>
-        <span className="text-muted tabular-nums" data-card={copyKey}>
-          16:10
+      <div className="relative z-10 my-auto py-4">
+        <h3
+          className={`font-display leading-[1.02] font-normal tracking-wide text-ink uppercase transition-colors group-hover:text-accent ${
+            tall ? "text-2xl sm:text-3xl lg:text-4xl" : "text-xl sm:text-2xl"
+          }`}
+        >
+          {project.title}
+        </h3>
+        {tall && (
+          <p className="mt-3 line-clamp-3 font-sans text-xs leading-relaxed text-muted sm:text-sm">
+            {project.summary}
+          </p>
+        )}
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between border-t border-rule/80 pt-3 font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
+        <span className="truncate">{project.client}</span>
+        <span className="shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1">
+          -&gt;
         </span>
       </div>
     </Link>
@@ -153,21 +170,33 @@ export function ProjectSummary() {
     ? "0.04em"
     : `${(0.16 - titleIn * 0.12 + titleOut * 0.08).toFixed(3)}em`;
 
-  // Phase 2: Tilted double-row cards appear AFTER "Project" exits (0.46 -> 0.74)
+  // Phase 2: Tilted 3-column editorial collage glides ONLY with scroll (no auto-loop)
   const cardsProgress = reducedMotion
     ? 1
-    : easeOutCubic(segmentProgress(effectiveProgress, 0.46, 0.74));
+    : easeOutCubic(segmentProgress(effectiveProgress, 0.44, 0.72));
+  const scrollGlide = reducedMotion
+    ? 0
+    : segmentProgress(effectiveProgress, 0.44, 1.0) - 0.5; // -0.5 -> +0.5
   const cardsOpacity = cardsProgress;
-  const cardsTranslateY = (1 - cardsProgress) * 44;
-  const cardsScale = 0.94 + cardsProgress * 0.06;
+  const cardsScale = 0.92 + cardsProgress * 0.08;
+  const col1Shift = scrollGlide * 80;
+  const col2Shift = scrollGlide * -95;
+  const col3Shift = scrollGlide * 100;
+  const col4Shift = scrollGlide * -85;
 
   // Footer archive link fades in near the end
   const ctaProgress = reducedMotion
     ? 1
-    : easeOutCubic(segmentProgress(effectiveProgress, 0.68, 0.86));
+    : easeOutCubic(segmentProgress(effectiveProgress, 0.66, 0.86));
 
   const percent = Math.round(effectiveProgress * 100);
   const hintOpacity = clamp01(1 - segmentProgress(effectiveProgress, 0.78, 0.94));
+
+  // 4 dense columns × 3 cards so the rotated collage fills every corner edge-to-edge
+  const col1 = [PROJECTS[0], PROJECTS[2], PROJECTS[1]];
+  const col2 = [PROJECTS[1], PROJECTS[3], PROJECTS[0]];
+  const col3 = [PROJECTS[3], PROJECTS[0], PROJECTS[2]];
+  const col4 = [PROJECTS[2], PROJECTS[1], PROJECTS[3]];
 
   return (
     <section
@@ -211,54 +240,90 @@ export function ProjectSummary() {
           </div>
         )}
 
-        {/* Phase 2: Tilted double-row card marquee revealed after "Project" fades */}
+        {/* Phase 2: Static-when-idle, scroll-linked tilted 3-column collage */}
         <div
-          className="relative z-10 w-full will-change-[opacity,transform]"
+          className="relative z-10 flex h-full w-full flex-col items-center justify-center will-change-[opacity,transform]"
           style={{
             opacity: cardsOpacity,
-            transform: `translate3d(0, ${cardsTranslateY.toFixed(2)}px, 0) scale(${cardsScale.toFixed(4)})`,
+            transform: `scale(${cardsScale.toFixed(4)})`,
             pointerEvents: cardsOpacity > 0.25 ? "auto" : "none",
           }}
         >
-          <div className="marquee-stage relative w-full overflow-hidden py-10 sm:py-14 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
-            <div className="flex rotate-[-3.5deg] scale-[1.06] flex-col gap-5 sm:gap-6">
-              {/* Top row — moves to the RIGHT */}
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)]">
+            <div className="grid w-[148%] shrink-0 -rotate-[15deg] grid-cols-2 gap-4 sm:w-[138%] sm:gap-5 md:grid-cols-3 lg:w-[128%] lg:-rotate-[18deg] lg:grid-cols-4 lg:gap-5">
+              {/* Column 1 */}
               <div
-                className={`flex w-max gap-5 will-change-transform sm:gap-6 ${
-                  reducedMotion ? "" : "animate-marquee-right"
-                }`}
+                className="flex flex-col gap-4 will-change-transform sm:gap-5"
+                style={{
+                  transform: `translate3d(0, ${col1Shift.toFixed(1)}px, 0)`,
+                }}
               >
-                {PLACEHOLDER_CARDS.map((id) => (
-                  <UniformProjectCard key={`top-a-${id}`} copyKey={`top-a-${id}`} />
-                ))}
-                {PLACEHOLDER_CARDS.map((id) => (
-                  <UniformProjectCard key={`top-b-${id}`} copyKey={`top-b-${id}`} />
+                {col1.map((project, idx) => (
+                  <EditorialProjectCard
+                    key={`c1-${project.id}-${idx}`}
+                    project={project}
+                    tall={idx === 1}
+                  />
                 ))}
               </div>
 
-              {/* Bottom row — moves to the LEFT */}
+              {/* Column 2 */}
               <div
-                className={`flex w-max gap-5 will-change-transform sm:gap-6 ${
-                  reducedMotion ? "" : "animate-marquee-left"
-                }`}
+                className="flex -mt-16 flex-col gap-4 will-change-transform sm:gap-5"
+                style={{
+                  transform: `translate3d(0, ${col2Shift.toFixed(1)}px, 0)`,
+                }}
               >
-                {PLACEHOLDER_CARDS.map((id) => (
-                  <UniformProjectCard key={`bot-a-${id}`} copyKey={`bot-a-${id}`} />
+                {col2.map((project, idx) => (
+                  <EditorialProjectCard
+                    key={`c2-${project.id}-${idx}`}
+                    project={project}
+                    tall={idx === 0}
+                  />
                 ))}
-                {PLACEHOLDER_CARDS.map((id) => (
-                  <UniformProjectCard key={`bot-b-${id}`} copyKey={`bot-b-${id}`} />
+              </div>
+
+              {/* Column 3 */}
+              <div
+                className="hidden -mt-8 flex-col gap-4 will-change-transform sm:gap-5 md:flex"
+                style={{
+                  transform: `translate3d(0, ${col3Shift.toFixed(1)}px, 0)`,
+                }}
+              >
+                {col3.map((project, idx) => (
+                  <EditorialProjectCard
+                    key={`c3-${project.id}-${idx}`}
+                    project={project}
+                    tall={idx === 1}
+                  />
+                ))}
+              </div>
+
+              {/* Column 4 (desktop) */}
+              <div
+                className="hidden -mt-20 flex-col gap-4 will-change-transform sm:gap-5 lg:flex"
+                style={{
+                  transform: `translate3d(0, ${col4Shift.toFixed(1)}px, 0)`,
+                }}
+              >
+                {col4.map((project, idx) => (
+                  <EditorialProjectCard
+                    key={`c4-${project.id}-${idx}`}
+                    project={project}
+                    tall={idx === 2}
+                  />
                 ))}
               </div>
             </div>
           </div>
 
           <div
-            className="mt-6 flex justify-center px-5 will-change-opacity sm:mt-8 sm:px-10"
+            className="absolute right-0 bottom-10 left-0 z-20 flex justify-center px-5 will-change-opacity sm:px-10"
             style={{ opacity: ctaProgress }}
           >
             <Link
               href="/project"
-              className="group inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-muted uppercase transition-colors hover:text-accent"
+              className="group inline-flex items-center gap-2.5 rounded-sm bg-paper/85 px-4 py-2 font-mono text-xs tracking-[0.2em] text-muted uppercase backdrop-blur-sm transition-colors hover:text-accent"
             >
               <span>View All {PROJECTS.length} Projects</span>
               <span className="transition-transform duration-200 group-hover:translate-x-1">

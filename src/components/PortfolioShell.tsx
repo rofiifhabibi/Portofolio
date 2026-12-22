@@ -7,7 +7,6 @@ import { AsciiTrinket } from "./AsciiTrinket";
 import { CertificateSummary } from "./CertificateSummary";
 import { ContactSummary } from "./ContactSummary";
 import { EmeraldRaysBg } from "./EmeraldRaysBg";
-import { GitHubActivity } from "./GitHubActivity";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
 import { ProjectSummary } from "./ProjectSummary";
 import { SupabaseAsciiStrip } from "./SupabaseAsciiStrip";
@@ -176,9 +175,6 @@ export function PortfolioShell() {
 
       {/* PROJECT: summary — full page at /project */}
       <ProjectSummary />
-
-      {/* GITHUB: live public activity & contributions */}
-      <GitHubActivity />
 
       {/* CERTIFICATE: summary — full page at /certificate */}
       <CertificateSummary />
