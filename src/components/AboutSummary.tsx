@@ -65,43 +65,75 @@ interface StyledWord {
 }
 
 const ABOUT_WORDS: StyledWord[] = [
-  { text: "Working", variant: "sans" },
-  { text: "at", variant: "sans" },
-  { text: "the", variant: "sans" },
-  { text: "intersection", variant: "sans" },
-  { text: "of", variant: "sans" },
-  { text: "structured", variant: "sans" },
-  { text: "editorial", variant: "sans" },
-  { text: "layout", variant: "sans" },
-  { text: "and", variant: "sans" },
-  { text: "modern", variant: "sans" },
-  { text: "React", variant: "emotiq" },
-  { text: "engineering.", variant: "emotiq" },
+  { text: "Backed", variant: "sans" },
+  { text: "by", variant: "sans" },
+  { text: "web", variant: "sans" },
+  { text: "basics,", variant: "sans" },
   { text: "I", variant: "sans" },
-  { text: "build", variant: "sans" },
-  { text: "fast,", variant: "sans" },
-  { text: "accessible,", variant: "sans" },
+  { text: "spend", variant: "sans" },
+  { text: "most", variant: "sans" },
+  { text: "of", variant: "sans" },
+  { text: "my", variant: "sans" },
+  { text: "time", variant: "sans" },
+  { text: "with", variant: "sans" },
+  { text: "REAL INFRA", variant: "emotiq" },
   { text: "and", variant: "sans" },
-  { text: "enduring", variant: "sans" },
-  { text: "digital", variant: "sans" },
-  { text: "products", variant: "sans" },
-  { text: "where", variant: "sans" },
-  { text: "typography,", variant: "sans" },
-  { text: "clarity,", variant: "sans" },
+  { text: "networking.", variant: "sans" },
+  { text: "I", variant: "sans" },
+  { text: "like", variant: "sans" },
+  { text: "running", variant: "sans" },
+  { text: "systems", variant: "sans" },
+  { text: "behind", variant: "sans" },
+  { text: "the", variant: "sans" },
+  { text: "scenes,", variant: "sans" },
+  { text: "bringing", variant: "sans" },
+  { text: "broken", variant: "sans" },
+  { text: "services", variant: "sans" },
+  { text: "back", variant: "sans" },
+  { text: "online,", variant: "sans" },
+  { text: "tracing", variant: "sans" },
+  { text: "root", variant: "sans" },
+  { text: "causes", variant: "sans" },
   { text: "and", variant: "sans" },
-  { text: "subtle", variant: "sans" },
-  { text: "generative", variant: "sans" },
-  { text: "ASCII", variant: "sans" },
-  { text: "details", variant: "sans" },
-  { text: "replace", variant: "sans" },
-  { text: "visual", variant: "emotiq" },
-  { text: "noise.", variant: "emotiq" },
+  { text: "fixing", variant: "sans" },
+  { text: "weak", variant: "sans" },
+  { text: "spots,", variant: "sans" },
+  { text: "and", variant: "sans" },
+  { text: "skills", variant: "sans" },
+  { text: "that", variant: "sans" },
+  { text: "take", variant: "sans" },
+  { text: "real", variant: "sans" },
+  { text: "understanding.", variant: "sans" },
+  { text: "I", variant: "sans" },
+  { text: "work", variant: "sans" },
+  { text: "by", variant: "sans" },
+  { text: "trying,", variant: "sans" },
+  { text: "breaking,", variant: "sans" },
+  { text: "and", variant: "sans" },
+  { text: "fixing", variant: "sans" },
+  { text: "things", variant: "sans" },
+  { text: "hands-on,", variant: "sans" },
+  { text: "understanding", variant: "sans" },
+  { text: "how", variant: "sans" },
+  { text: "things", variant: "sans" },
+  { text: "work", variant: "sans" },
+  { text: "first,", variant: "sans" },
+  { text: "and", variant: "sans" },
+  { text: "working", variant: "sans" },
+  { text: "quietly", variant: "sans" },
+  { text: "until", variant: "sans" },
+  { text: "it", variant: "sans" },
+  { text: "is", variant: "sans" },
+  { text: "done,", variant: "sans" },
+  { text: "aiming", variant: "sans" },
+  { text: "for", variant: "sans" },
+  { text: "CLEAN DEPLOYS", variant: "emotiq" },
 ];
 
 const VARIANT_CLASSES: Record<WordVariant, string> = {
   sans: "font-sans font-normal text-ink",
   display: "font-display font-normal text-ink tracking-wide",
-  emotiq: "font-emotiq font-normal text-accent tracking-wide",
+  emotiq: "font-emotiq text-[0.9em] font-normal text-accent tracking-wide whitespace-normal sm:whitespace-nowrap",
   mono: "font-mono text-[0.76em] font-medium uppercase tracking-[0.12em] text-accent",
 };
 
@@ -900,7 +932,7 @@ export function AboutSummary() {
                 transform: `scale(${stageScale.toFixed(4)})`,
               }}
             >
-              <p className="text-left text-[1.6rem] leading-[1.36] tracking-tight sm:text-4xl sm:leading-[1.3] lg:text-[3.05rem] lg:leading-[1.24] xl:text-[3.45rem]">
+              <p className="text-left text-[1.15rem] leading-[1.45] tracking-tight text-pretty sm:text-2xl sm:leading-[1.4] lg:text-[2rem] lg:leading-[1.35] xl:text-[2.25rem]">
                 {ABOUT_WORDS.map((word, idx) => {
                   const start = (idx / ABOUT_WORDS.length) * 0.7;
                   const end = start + 0.2;
@@ -921,11 +953,6 @@ export function AboutSummary() {
                   const letterSpacing = isExpressive
                     ? `${(0.08 - wordProgress * 0.06).toFixed(3)}em`
                     : undefined;
-
-                  // Underline sweep reserved strictly for the two focal EMOTIQ phrases
-                  const underlineScale = isExpressive
-                    ? easeOutCubic(segmentProgress(raw, 0.35, 1))
-                    : 0;
 
                   // Subtle optical glow halo (accent only on focal EMOTIQ words)
                   const textShadow =
@@ -984,36 +1011,6 @@ export function AboutSummary() {
                       >
                         {word.text}
                       </span>
-
-                      {/* Subtle laser-weld flash trace beneath expressive words during focus only */}
-                      {isExpressive && underlineScale > 0.02 && (
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute right-0 -bottom-[0.06em] left-0 h-[1.5px] origin-left will-change-transform ${
-                            word.variant === "emotiq"
-                              ? "bg-gradient-to-r from-accent/20 via-accent to-[#ecfdf5]"
-                              : "bg-gradient-to-r from-transparent via-accent/40 to-[#d1fae5]/85"
-                          }`}
-                          style={{
-                            opacity: Math.max(0.22, focusPulse * 0.95),
-                            transform: `scaleX(${underlineScale.toFixed(3)})`,
-                            boxShadow:
-                              underlineScale > 0.05 && underlineScale < 0.99
-                                ? "0 0 10px rgba(62,207,142,0.7)"
-                                : "none",
-                          }}
-                        >
-                          {underlineScale > 0.04 && underlineScale < 0.98 && !reducedMotion && (
-                            <span
-                              className="absolute top-1/2 right-0 h-[4px] w-[4px] -translate-y-1/2 rounded-full bg-[#ecfdf5]"
-                              style={{
-                                boxShadow:
-                                  "0 0 6px #86efac, 0 0 14px rgba(62,207,142,0.95)",
-                              }}
-                            />
-                          )}
-                        </span>
-                      )}
                     </span>
                   );
                 })}
