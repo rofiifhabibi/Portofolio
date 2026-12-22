@@ -102,3 +102,44 @@ body {
 .marquee-stage:hover .animate-marquee-right {
   animation-play-state: paused;
 }
+
+@keyframes entrance-logo-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.86);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pcb-trace-flow {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+
+@keyframes pcb-pulse-ride {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}

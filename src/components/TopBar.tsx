@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
@@ -15,9 +16,46 @@ const NAV_ITEMS = [
 
 export function TopBar() {
   const pathname = usePathname();
+  const [navReady, setNavReady] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const reveal = () => setNavReady(true);
+
+    if (prefersReduced) {
+      const id = window.requestAnimationFrame(reveal);
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const state = document.documentElement.dataset.entrance;
+    if (state === "revealing" || state === "done") {
+      const id = window.requestAnimationFrame(reveal);
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    window.addEventListener("porto:entrance-reveal", reveal, { once: true });
+    const fallback = window.setTimeout(reveal, 5500);
+
+    return () => {
+      window.removeEventListener("porto:entrance-reveal", reveal);
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur-md will-change-[opacity,transform]"
+      style={{
+        opacity: navReady ? 1 : 0,
+        transform: navReady
+          ? "translate3d(0, 0, 0)"
+          : "translate3d(0, -16px, 0)",
+        transition:
+          "opacity 750ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms",
+      }}
+    >
       <div className="flex w-full flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-10">
         <Link
           href="/"
