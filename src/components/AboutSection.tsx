@@ -9,31 +9,14 @@ export function AboutSection() {
       className="flex min-h-[calc(100vh-65px)] w-full flex-col justify-center py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-10">
-        {/* Direct typographic identity statement — no bordered boxes or "About" label */}
+        {/* Calm editorial hierarchy: Plus Jakarta Sans primary + restrained EMOTIQ accent */}
         <p className="text-2xl leading-[1.35] font-normal tracking-tight text-ink sm:text-4xl sm:leading-[1.3] lg:text-5xl lg:leading-[1.24]">
-          Working at the intersection of structured{" "}
-          <span className="font-display tracking-wide text-ink">
-            editorial layout
-          </span>{" "}
-          and modern{" "}
+          Working at the intersection of structured editorial layout and modern{" "}
           <span className="font-emotiq tracking-wide text-accent">
             React engineering.
           </span>{" "}
-          I build{" "}
-          <span className="font-display tracking-wide text-ink">fast,</span>{" "}
-          accessible, and enduring{" "}
-          <span className="font-display tracking-wide text-ink">
-            digital products
-          </span>{" "}
-          where{" "}
-          <span className="font-emotiq tracking-wide text-accent">
-            typography, clarity,
-          </span>{" "}
-          and subtle generative{" "}
-          <span className="font-mono text-[0.76em] tracking-[0.12em] text-accent uppercase">
-            ASCII
-          </span>{" "}
-          details replace{" "}
+          I build fast, accessible, and enduring digital products where
+          typography, clarity, and subtle generative ASCII details replace{" "}
           <span className="font-emotiq tracking-wide text-accent">
             visual noise.
           </span>
