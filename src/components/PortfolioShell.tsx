@@ -7,7 +7,6 @@ import { AsciiTrinket } from "./AsciiTrinket";
 import { CertificateSummary } from "./CertificateSummary";
 import { ContactSummary } from "./ContactSummary";
 import { EmeraldRaysBg } from "./EmeraldRaysBg";
-import { PORTFOLIO_PROFILE } from "@/data/portfolio";
 import { ProjectSummary } from "./ProjectSummary";
 import { SupabaseAsciiStrip } from "./SupabaseAsciiStrip";
 
@@ -79,12 +78,12 @@ export function PortfolioShell() {
                 }}
               >
                 <p className="font-mono text-xs font-medium tracking-[0.2em] text-accent uppercase">
-                  {PORTFOLIO_PROFILE.role}
+                  SIJA STUDENT · SMK N 2 DEPOK SLEMAN
                 </p>
                 <AsciiTrinket variant="constellation" className="hidden sm:inline-block" />
               </div>
               <h1
-                className="mb-5 max-w-[17ch] text-4xl leading-[1.08] text-ink will-change-[opacity,transform,filter] sm:text-5xl lg:text-6xl xl:text-[4rem]"
+                className="mb-5 max-w-full text-[clamp(1.65rem,5.7vw,2.65rem)] leading-[1.08] text-ink will-change-[opacity,transform,filter] sm:text-5xl lg:max-w-[20ch] lg:text-[2.95rem] xl:text-[3.4rem]"
                 style={{
                   opacity: heroReady ? 1 : 0,
                   transform: heroReady
@@ -95,18 +94,21 @@ export function PortfolioShell() {
                     "opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 220ms, transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms, filter 850ms ease 220ms",
                 }}
               >
-                <span className="font-display font-normal tracking-wide">
-                  <AsciiScrambleText text="Clarity through " />
+                <span className="block font-display font-normal tracking-wide">
+                  <AsciiScrambleText text="EXPLORING REAL" />
                 </span>
-                <span className="font-emotiq font-normal tracking-wide text-accent">
-                  <AsciiScrambleText text="structure, craft," />
-                </span>{" "}
-                <span className="font-display font-normal tracking-wide">
-                  <AsciiScrambleText text="and serverless systems." />
+                <span className="mb-0.5 block font-emotiq font-normal leading-[1.12] tracking-wide text-accent sm:mb-1">
+                  <AsciiScrambleText text="NETWORKS, SECURITY," />
+                </span>
+                <span className="block font-display font-normal tracking-wide">
+                  <AsciiScrambleText text="AND PRACTICAL" />
+                </span>
+                <span className="block font-display font-normal tracking-wide">
+                  <AsciiScrambleText text="DEPLOYS." />
                 </span>
               </h1>
               <p
-                className="max-w-[54ch] text-base leading-[1.65] text-muted will-change-[opacity,transform] sm:text-lg"
+                className="max-w-[54ch] text-base leading-[1.65] text-pretty text-muted will-change-[opacity,transform] sm:text-lg"
                 style={{
                   opacity: heroReady ? 1 : 0,
                   transform: heroReady
@@ -116,7 +118,7 @@ export function PortfolioShell() {
                     "opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 360ms, transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 360ms",
                 }}
               >
-                {PORTFOLIO_PROFILE.tagline}
+                Studying DevOps, sysadmin, and cybersecurity, learning through real server setups.
               </p>
             </div>
 
